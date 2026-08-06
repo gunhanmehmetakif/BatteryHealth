@@ -10,17 +10,35 @@ BatteryHealth aracını bilgisayarınıza tek bir komutla kurabilirsiniz. Kullan
 
 ### 🟢 PowerShell İle Kurulum
 PowerShell ekranında şu komutu çalıştırın:
+
 ```powershell
-irm [https://raw.githubusercontent.com/tlgakaan1/BatteryHealth/master/BatteryHealth/install.ps1](https://raw.githubusercontent.com/tlgakaan1/BatteryHealth/master/BatteryHealth/install.ps1) | iex
+irm https://raw.githubusercontent.com/tlgakaan1/BatteryHealth/master/BatteryHealth/install.ps1 | iex
+```
 
 ### 🔷 Komut İstemi (CMD) İle Kurulum
+CMD ekranında şu komutu çalıştırın:
 
-powershell -c "irm [https://raw.githubusercontent.com/tlgakaan1/BatteryHealth/master/BatteryHealth/install.ps1](https://raw.githubusercontent.com/tlgakaan1/BatteryHealth/master/BatteryHealth/install.ps1) | iex"
+```cmd
+powershell -c "irm https://raw.githubusercontent.com/tlgakaan1/BatteryHealth/master/BatteryHealth/install.ps1 | iex"
+```
 
+---
 
-### Dil Desteği
+## 💻 Nasıl Kullanılır?
+
+Kurulum tamamlandıktan sonra, sistem yolunun (PATH) güncellenmesi için **mevcut terminalinizi kapatıp yeni bir CMD veya PowerShell penceresi açın.**
+
+Ardından terminalinizin her yerinden sadece şu komutu yazarak aracı çalıştırabilirsiniz:
+
+```bash
+batteryhealth
+```
+
+---
+
+## 🌐 Dil Desteği
+
 Uygulama varsayılan olarak sistem dilinizi algılar. Dilerseniz parametre vererek dili manuel olarak da değiştirebilirsiniz:
 
-Türkçe: batteryhealth -tr
-
-İngilizce: batteryhealth -en
+* **Türkçe:** `batteryhealth -tr`
+* **İngilizce:** `batteryhealth -en`

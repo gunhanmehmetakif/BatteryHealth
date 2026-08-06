@@ -1,26 +1,26 @@
 # 🔋 BatteryHealth
 
-**BatteryHealth**, Windows dizüstü bilgisayarınızın pil sağlığını (orijinal kapasite vs. mevcut kapasite) iPhone tarzı yüzde oranıyla hesaplayan, renkli ve çoklu dil destekli bir komut satırı (CLI) aracıdır.
+Windows dizüstü bilgisayarınızın pil sağlığını (tasarlanan kapasite vs. mevcut tam şarj kapasitesi) iPhone tarzı yüzde (%) oranıyla hesaplayan, renkli ve çoklu dil destekli bir komut satırı (CLI) aracıdır.
 
 ---
 
-## ✨ Özellikler
+## 🚀 Hızlı Kurulum
 
-- 📊 **iPhone Tarzı Pil Sağlığı:** Tasarlanan kapasite ile tam şarj kapasitesini karşılaştırarak pil sağlığınızı yüzde (%) olarak hesaplar.
-- 🎨 **Renkli Arayüz:** Pilinizin sağlık durumuna göre (İyi, Orta, Zayıf) renkli durum göstergesi sunar.
-- 🌐 **Çoklu Dil Desteği (Multi-language):** Türkçe ve İngilizce dil desteği içerir.
-- 🚀 **Tek Satırla Kurulum:** Bilgisayarınızda .NET veya C# yüklü olmasa bile tek satır komutla kurulabilir.
+BatteryHealth aracını bilgisayarınıza tek bir komutla kurabilirsiniz. Kullandığınız terminal türüne göre aşağıdaki komutlardan uygun olanı kopyalayıp çalıştırmanız yeterlidir:
 
----
-
-## 🚀 Hızlı Kurulum (Tek Komut)
-
-Windows PowerShell'i açın ve aşağıdaki komutu yapıştırıp **Enter**'a basın:
-
-kurulum tamamlandıktan sonra sadece `batteryhealth` komutunu çalıştırarak pil sağlığınızı öğrenebilirsiniz.
-
+### 🟢 PowerShell İle Kurulum
+PowerShell ekranında şu komutu çalıştırın:
 ```powershell
-irm [https://raw.githubusercontent.com/tlgakaan1/BatteryHealth/main/install.ps1](https://raw.githubusercontent.com/tlgakaan1/BatteryHealth/main/install.ps1) | iex
+irm [https://raw.githubusercontent.com/tlgakaan1/BatteryHealth/master/BatteryHealth/install.ps1](https://raw.githubusercontent.com/tlgakaan1/BatteryHealth/master/BatteryHealth/install.ps1) | iex
+
+### 🔷 Komut İstemi (CMD) İle Kurulum
+
+powershell -c "irm [https://raw.githubusercontent.com/tlgakaan1/BatteryHealth/master/BatteryHealth/install.ps1](https://raw.githubusercontent.com/tlgakaan1/BatteryHealth/master/BatteryHealth/install.ps1) | iex"
 
 
+### Dil Desteği
+Uygulama varsayılan olarak sistem dilinizi algılar. Dilerseniz parametre vererek dili manuel olarak da değiştirebilirsiniz:
 
+Türkçe: batteryhealth -tr
+
+İngilizce: batteryhealth -en

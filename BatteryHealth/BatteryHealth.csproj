@@ -5,6 +5,14 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+	  
+	  
+	<!-- Eklenen kısım -->
+
+	  <PackAsTool>true</PackAsTool>
+	  <ToolCommandName>batteryhealth</ToolCommandName>
+	  <PackageId>BatteryHealth.TolgaKaan</PackageId>
+	  <Version>1.0.0</Version>
   </PropertyGroup>
 
   <ItemGroup>

@@ -17,8 +17,10 @@
 
 Windows PowerShell'i açın ve aşağıdaki komutu yapıştırıp **Enter**'a basın:
 
+kurulum tamamlandıktan sonra sadece `batteryhealth` komutunu çalıştırarak pil sağlığınızı öğrenebilirsiniz.
+
 ```powershell
 irm [https://raw.githubusercontent.com/tlgakaan1/BatteryHealth/main/install.ps1](https://raw.githubusercontent.com/tlgakaan1/BatteryHealth/main/install.ps1) | iex
 
-kurulum tamamlandıktan sonra sadece `batteryhealth` komutunu çalıştırarak pil sağlığınızı öğrenebilirsiniz.
+
 

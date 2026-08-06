@@ -4,12 +4,12 @@ internal class Program
 {
     private static void Main(string[] args)
     {
-        // Pil sağlığı hesaplama sınıfımız
         BatteryService batteryService = new BatteryService();
+        LanguageService lang = new LanguageService(); // Dil servisimizi oluşturuyoruz
 
-        Console.WriteLine("Windows Battery Health aracına hoş geldiniz!");
-        Console.WriteLine("Çıkış yapmak için /exit yazabilirsiniz.");
-        Console.WriteLine("Yardım için /help yazabilirsiniz.");
+        Console.WriteLine(lang.GetText("Welcome"));
+        Console.WriteLine(lang.GetText("HelpHint"));
+        Console.WriteLine(lang.GetText("ExitHint"));
         Console.WriteLine("-------------------------------------------");
 
         while (true)
@@ -21,65 +21,76 @@ internal class Program
             switch (komut)
             {
                 case "/start":
-                    Console.WriteLine("\nWindows pil verileri okunuyor...");
+                    Console.WriteLine(lang.GetText("ReadingData"));
 
-                    // Servisten 'BatteryInfo' paketini istiyoruz
                     BatteryInfo battery = batteryService.GetBatteryData();
 
-                    // Pil bulunamadıysa kırmızı renkte hata veriyoruz
                     if (!battery.IsBatteryFound)
                     {
                         Console.ForegroundColor = ConsoleColor.Red;
-                        Console.WriteLine("Hata: Cihazda pil bulunamadı veya veriler okunamadı!\n");
+                        Console.WriteLine(lang.GetText("ErrorNoBattery"));
                         Console.ResetColor();
                         break;
                     }
 
-                    // Ekran çıktısını hazırlıyoruz
                     Console.WriteLine("===========================================");
-                    Console.WriteLine($"Fabrika Tasarım Kapasitesi : {battery.DesignCapacity} mWh");
-                    Console.WriteLine($"Mevcut Tam Şarj Kapasitesi : {battery.FullChargedCapacity} mWh");
+                    Console.WriteLine($"{lang.GetText("DesignCapacity")}: {battery.DesignCapacity} mWh");
+                    Console.WriteLine($"{lang.GetText("FullCapacity")}: {battery.FullChargedCapacity} mWh");
 
-                    // iPhone stili renkli pil sağlığı çıktısı
                     double saglik = Math.Round(battery.HealthPercentage, 1);
-                    Console.Write("PİL SAĞLIĞI                : %");
+                    Console.Write(lang.GetText("BatteryHealth"));
 
                     if (saglik >= 80)
                     {
-                        Console.ForegroundColor = ConsoleColor.Green; // %80 ve üzeri Yeşil
+                        Console.ForegroundColor = ConsoleColor.Green;
                     }
                     else if (saglik >= 60)
                     {
-                        Console.ForegroundColor = ConsoleColor.Yellow; // %60-%79 Sarı
+                        Console.ForegroundColor = ConsoleColor.Yellow;
                     }
                     else
                     {
-                        Console.ForegroundColor = ConsoleColor.Red; // %60 altı Kırmızı
+                        Console.ForegroundColor = ConsoleColor.Red;
                     }
 
                     Console.WriteLine(saglik);
-                    Console.ResetColor(); // Konsol rengini eski haline getir
+                    Console.ResetColor();
 
                     Console.WriteLine("===========================================\n");
                     break;
 
-                case "/exit":
-                    Console.WriteLine("Programdan çıkılıyor. İyi günler!");
-                    return; // 'return' kodun çalışmasını bitirdiği için altındaki 'break;' çıkarıldı (Ulaşılmaz kod uyarısını önler)
+                case "/lang tr":
+                    lang.CurrentLanguage = Language.TR;
+                    Console.ForegroundColor = ConsoleColor.Cyan;
+                    Console.WriteLine(lang.GetText("LangSuccess"));
+                    Console.ResetColor();
+                    break;
+
+                case "/lang en":
+                    lang.CurrentLanguage = Language.EN;
+                    Console.ForegroundColor = ConsoleColor.Cyan;
+                    Console.WriteLine(lang.GetText("LangSuccess"));
+                    Console.ResetColor();
+                    break;
 
                 case "/help":
-                    Console.WriteLine("Kullanılabilir komutlar:");
-                    Console.WriteLine("  /start - Pil durumu hesaplar");
-                    Console.WriteLine("  /clear - Ekranı temizler");
-                    Console.WriteLine("  /exit  - Programdan çıkar");
+                    Console.WriteLine(lang.GetText("HelpTitle"));
+                    Console.WriteLine(lang.GetText("HelpStart"));
+                    Console.WriteLine(lang.GetText("HelpLang"));
+                    Console.WriteLine(lang.GetText("HelpClear"));
+                    Console.WriteLine(lang.GetText("HelpExit"));
                     break;
 
                 case "/clear":
                     Console.Clear();
                     break;
 
+                case "/exit":
+                    Console.WriteLine(lang.GetText("Exiting"));
+                    return;
+
                 default:
-                    Console.WriteLine("Geçersiz bir komut girdiniz. Kullanılabilir komutları görmek için /help yazabilirsiniz.");
+                    Console.WriteLine(lang.GetText("InvalidCmd"));
                     break;
             }
         }

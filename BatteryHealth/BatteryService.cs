@@ -4,7 +4,7 @@ namespace BatteryHealth;
 
 public class BatteryService
 {
-    // Artık 'void' değil, geriye 'BatteryInfo' tipinde bir nesne döndürüyor
+   
     public BatteryInfo GetBatteryData()
     {
         BatteryInfo info = new BatteryInfo();
@@ -35,7 +35,7 @@ public class BatteryService
             info.IsBatteryFound = true;
             info.HealthPercentage = (info.FullChargedCapacity / info.DesignCapacity) * 100;
 
-            return info; // Doldurduğumuz paketi geriye gönderiyoruz
+            return info; 
         }
         catch (Exception)
         {

@@ -39,6 +39,4 @@ batteryhealth
 ## 🌐 Dil Desteği
 
 Uygulama varsayılan olarak sistem dilinizi algılar. Dilerseniz parametre vererek dili manuel olarak da değiştirebilirsiniz:
-
-* **Türkçe:** `batteryhealth -tr`
-* **İngilizce:** `batteryhealth -en`
+Uygulama açıldıktan sonra menü üzerinden etkileşimli olarak `/lang tr` veya `/lang en` komutlarıyla dil seçiminizi yapabilirsiniz.

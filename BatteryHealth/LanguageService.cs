@@ -28,6 +28,8 @@ namespace BatteryHealth
                     "HelpClear" => "  /clear   - Ekranı temizler",
                     "HelpExit" => "  /exit    - Programdan çıkar",
                     "LangSuccess" => "Dil Türkçe olarak ayarlandı.\n",
+                    "null" => "lütfen bir giriş komut kullanın",
+                    _ => key
                 };
             }
             else
@@ -51,6 +53,7 @@ namespace BatteryHealth
                     "HelpClear" => "  /clear   - Clears the console screen",
                     "HelpExit" => "  /exit    - Exits the application",
                     "LangSuccess" => "Language set to English.\n",
+                    "null" => "please use an input command",
                     _ => key
                 };
                 

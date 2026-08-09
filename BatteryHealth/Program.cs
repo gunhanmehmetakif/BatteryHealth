@@ -16,8 +16,11 @@ internal class Program
         {
             Console.Write("> ");
 
-            string komut = Console.ReadLine().Trim().ToLower();
+            string komut = (Console.ReadLine() ?? string.Empty).Trim().ToLower();
 
+            if (komut == "")
+                Console.WriteLine(lang.GetText("null"));
+            
             switch (komut)
             {
                 case "/start":

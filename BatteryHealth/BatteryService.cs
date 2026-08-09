@@ -4,13 +4,15 @@ namespace BatteryHealth;
 
 public class BatteryService
 {
-   
+    [System.Runtime.Versioning.SupportedOSPlatform("windows")]
+
     public BatteryInfo GetBatteryData()
     {
         BatteryInfo info = new BatteryInfo();
 
         try
         {
+            
             ManagementObjectSearcher searcherDesign = new ManagementObjectSearcher(@"root\wmi", "SELECT DesignedCapacity FROM BatteryStaticData");
             ManagementObjectSearcher searcherFull = new ManagementObjectSearcher(@"root\wmi", "SELECT FullChargedCapacity FROM BatteryFullChargedCapacity");
 

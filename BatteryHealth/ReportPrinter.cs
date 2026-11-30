@@ -26,7 +26,7 @@ public sealed class ReportPrinter(LanguageService language)
             HealthLevel.Fair => ConsoleColor.Yellow,
             _ => ConsoleColor.Red
         };
-        Console.WriteLine(FormatPercent(report.HealthPercent));
+        Console.WriteLine(language.FormatPercent(report.HealthPercent, 1));
         Console.ResetColor();
 
         if (report.CycleCount is int cycleCount)
@@ -41,12 +41,6 @@ public sealed class ReportPrinter(LanguageService language)
         };
         Console.WriteLine(language.GetText("State") + language.GetText(stateKey));
         Console.WriteLine("===========================================\n");
-    }
-
-    private string FormatPercent(double health)
-    {
-        string value = Math.Round(health, 1).ToString("N1", language.Culture);
-        return language.CurrentLanguage == Language.TR ? $"%{value}" : $"{value}%";
     }
 
     private static void PrintError(string message)

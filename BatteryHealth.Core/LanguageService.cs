@@ -13,12 +13,28 @@ namespace BatteryHealth.Core
         public static Language DetectSystemLanguage(CultureInfo culture) =>
             culture.TwoLetterISOLanguageName == "tr" ? Language.TR : Language.EN;
 
+        public string FormatPercent(double value, int decimals)
+        {
+            string formatted = Math.Round(value, decimals).ToString($"N{decimals}", Culture);
+            return CurrentLanguage == Language.TR ? $"%{formatted}" : $"{formatted}%";
+        }
+
+        public string FormatNumber(double value) => value.ToString("N0", Culture);
+
         public string GetText(string key)
         {
             if (CurrentLanguage == Language.TR)
             {
                 return key switch
                 {
+                    "HealthLabel" => "Pil sağlığı",
+                    "LevelGood" => "İyi",
+                    "LevelFair" => "Orta",
+                    "LevelPoor" => "Zayıf",
+                    "DesignShort" => "Tasarım",
+                    "FullShort" => "Tam şarj",
+                    "NoBatteryShort" => "Bu cihazda pil bulunamadı",
+                    "ReadErrorShort" => "Pil verileri okunamadı",
                     "Welcome" => "Windows Battery Health aracına hoş geldiniz!",
                     "HelpHint" => "Yardım için /help, dil değiştirmek için /lang tr veya /lang en yazabilirsiniz.",
                     "ExitHint" => "Çıkış yapmak için /exit yazabilirsiniz.",
@@ -53,6 +69,14 @@ namespace BatteryHealth.Core
             {
                 return key switch
                 {
+                    "HealthLabel" => "Battery health",
+                    "LevelGood" => "Good",
+                    "LevelFair" => "Fair",
+                    "LevelPoor" => "Poor",
+                    "DesignShort" => "Design",
+                    "FullShort" => "Full charge",
+                    "NoBatteryShort" => "No battery found",
+                    "ReadErrorShort" => "Could not read battery data",
                     "Welcome" => "Welcome to Windows Battery Health tool!",
                     "HelpHint" => "Type /help for assistance, /lang tr or /lang en to change language.",
                     "ExitHint" => "Type /exit to leave the program.",

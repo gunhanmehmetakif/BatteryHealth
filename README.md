@@ -22,6 +22,32 @@ CMD ekranında şu komutu çalıştırın:
 powershell -c "irm https://raw.githubusercontent.com/tlgakaan1/BatteryHealth/master/BatteryHealth/install.ps1 | iex"
 ```
 
+Kurulum iki dosyayı (`BatteryHealth.exe` ve `BatteryHealth.Overlay.exe`) kullanıcı klasörüne yerleştirir, klasörü kullanıcı PATH'ine ekler ve kart için Başlat menüsü kısayolu oluşturur. Gerekirse .NET 10 Desktop Runtime'ı kurmayı dener; komut satırı aracı runtime olmadan da çalışır.
+
+### Kart
+
+Kartı `Ctrl+Alt+B` ile açabilirsiniz. Kısayol hemen çalışmazsa bir kez oturumu kapatıp açın.
+
+Kart 4 sn sağ üstte görünür; fare üzerindeyken bekler, tıklayınca kapanır.
+
+### Kaldırma
+
+PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/tlgakaan1/BatteryHealth/master/BatteryHealth/uninstall.ps1 | iex
+```
+
+CMD:
+
+```cmd
+powershell -c "irm https://raw.githubusercontent.com/tlgakaan1/BatteryHealth/master/BatteryHealth/uninstall.ps1 | iex"
+```
+
+### Güvenlik
+
+Kurulum indirilen iki exe'nin SHA256 değerlerini yayınlanan `SHA256SUMS.txt` dosyasıyla doğrular. Smart App Control açıksa imzasız exe dosyaları engellenebilir.
+
 ---
 
 ## 💻 Nasıl Kullanılır?

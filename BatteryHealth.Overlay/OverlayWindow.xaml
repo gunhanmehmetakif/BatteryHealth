@@ -23,14 +23,14 @@
                 </Grid.ColumnDefinitions>
                 <Grid Width="72" Height="72" Grid.Column="0">
                     <local:RingGauge x:Name="Gauge" Width="72" Height="72" />
-                    <TextBlock x:Name="RingPercent" Text="…" Foreground="White" FontSize="17"
+                    <TextBlock x:Name="RingPercent" Foreground="White" FontSize="17"
                                FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
                 </Grid>
                 <StackPanel Grid.Column="2" VerticalAlignment="Center">
                     <TextBlock x:Name="Heading" Foreground="#B3EBF0FA" FontSize="12" />
-                    <TextBlock x:Name="MainValue" Text="…" TextWrapping="Wrap" Foreground="White" FontSize="24"
-                               FontWeight="Bold" Margin="0,1,0,4" />
-                    <Grid x:Name="DetailRows">
+                    <TextBlock x:Name="MainValue" TextWrapping="Wrap" Foreground="#E6FFFFFF" FontSize="17"
+                               FontWeight="SemiBold" Margin="0,1,0,4" />
+                    <Grid x:Name="DetailRows" Visibility="Collapsed">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
@@ -45,7 +45,7 @@
                 </StackPanel>
             </Grid>
         </Border>
-        <Border x:Name="TimeStrip" Height="3" Background="#1FAE5B" CornerRadius="1.5"
+        <Border x:Name="TimeStrip" Height="3" Background="#1FAE5B" CornerRadius="1.5" Visibility="Hidden"
                 HorizontalAlignment="Stretch" VerticalAlignment="Bottom"
                 Margin="16,0,16,6" RenderTransformOrigin="0,0.5">
             <Border.RenderTransform><ScaleTransform ScaleX="1" /></Border.RenderTransform>

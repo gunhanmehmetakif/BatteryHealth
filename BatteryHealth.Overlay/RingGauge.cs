@@ -13,6 +13,14 @@ public sealed class RingGauge : FrameworkElement
         nameof(Brush), typeof(Brush), typeof(RingGauge),
         new FrameworkPropertyMetadata(Brushes.Gray, FrameworkPropertyMetadataOptions.AffectsRender));
 
+    public static readonly DependencyProperty IsIndeterminateProperty = DependencyProperty.Register(
+        nameof(IsIndeterminate), typeof(bool), typeof(RingGauge),
+        new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.AffectsRender));
+
+    public static readonly DependencyProperty SpinAngleProperty = DependencyProperty.Register(
+        nameof(SpinAngle), typeof(double), typeof(RingGauge),
+        new FrameworkPropertyMetadata(0d, FrameworkPropertyMetadataOptions.AffectsRender));
+
     public double Value
     {
         get => (double)GetValue(ValueProperty);
@@ -25,6 +33,18 @@ public sealed class RingGauge : FrameworkElement
         set => SetValue(BrushProperty, value);
     }
 
+    public bool IsIndeterminate
+    {
+        get => (bool)GetValue(IsIndeterminateProperty);
+        set => SetValue(IsIndeterminateProperty, value);
+    }
+
+    public double SpinAngle
+    {
+        get => (double)GetValue(SpinAngleProperty);
+        set => SetValue(SpinAngleProperty, value);
+    }
+
     protected override void OnRender(DrawingContext context)
     {
         base.OnRender(context);
@@ -35,18 +55,31 @@ public sealed class RingGauge : FrameworkElement
         context.DrawEllipse(null, new Pen(track, 7),
             center, radius, radius);
 
-        double value = Math.Clamp(Value, 0, 100);
-        if (value <= 0) return;
-        var pen = new Pen(Brush, 7) { StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round };
-        if (value >= 100)
+        if (IsIndeterminate)
         {
-            context.DrawEllipse(null, pen, center, radius, radius);
+            DrawArc(context, center, radius, 25, SpinAngle, new SolidColorBrush(Color.FromArgb(0x99, 0xff, 0xff, 0xff)));
             return;
         }
 
+        double value = Math.Clamp(Value, 0, 100);
+        if (value <= 0) return;
+        if (value >= 100)
+        {
+            context.DrawEllipse(null, new Pen(Brush, 7), center, radius, radius);
+            return;
+        }
+
+        DrawArc(context, center, radius, value, 0, Brush);
+    }
+
+    private static void DrawArc(DrawingContext context, Point center, double radius,
+        double value, double startAngle, Brush brush)
+    {
         double angle = value * 3.6;
-        Point start = new(center.X, center.Y - radius);
-        double radians = (angle - 90) * Math.PI / 180;
+        double startRadians = (startAngle - 90) * Math.PI / 180;
+        Point start = new(center.X + radius * Math.Cos(startRadians),
+            center.Y + radius * Math.Sin(startRadians));
+        double radians = (startAngle + angle - 90) * Math.PI / 180;
         Point end = new(center.X + radius * Math.Cos(radians), center.Y + radius * Math.Sin(radians));
         var geometry = new StreamGeometry();
         using (var drawing = geometry.Open())
@@ -56,7 +89,11 @@ public sealed class RingGauge : FrameworkElement
                 SweepDirection.Clockwise, true, false);
         }
         geometry.Freeze();
-        context.DrawGeometry(null, pen, geometry);
+        context.DrawGeometry(null, new Pen(brush, 7)
+        {
+            StartLineCap = PenLineCap.Round,
+            EndLineCap = PenLineCap.Round
+        }, geometry);
     }
 }
 

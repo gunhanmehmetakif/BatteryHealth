@@ -28,6 +28,7 @@ namespace BatteryHealth.Core
                 return key switch
                 {
                     "HealthLabel" => "Pil sağlığı",
+                    "Calculating" => "Hesaplanıyor…",
                     "LevelGood" => "İyi",
                     "LevelFair" => "Orta",
                     "LevelPoor" => "Zayıf",
@@ -70,6 +71,7 @@ namespace BatteryHealth.Core
                 return key switch
                 {
                     "HealthLabel" => "Battery health",
+                    "Calculating" => "Calculating…",
                     "LevelGood" => "Good",
                     "LevelFair" => "Fair",
                     "LevelPoor" => "Poor",

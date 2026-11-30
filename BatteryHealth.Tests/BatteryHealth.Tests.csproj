@@ -16,6 +16,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\BatteryHealth.Core\BatteryHealth.Core.csproj" />
+    <ProjectReference Include="..\BatteryHealth\BatteryHealth.csproj" />
   </ItemGroup>
 
   <ItemGroup>

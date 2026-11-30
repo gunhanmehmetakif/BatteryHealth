@@ -26,17 +26,42 @@ powershell -c "irm https://raw.githubusercontent.com/tlgakaan1/BatteryHealth/mas
 
 ## 💻 Nasıl Kullanılır?
 
-Kurulum tamamlandıktan sonra, sistem yolunun (PATH) güncellenmesi için **mevcut terminalinizi kapatıp yeni bir CMD veya PowerShell penceresi açın.**
-
-Ardından terminalinizin her yerinden sadece şu komutu yazarak aracı çalıştırabilirsiniz:
+Kurulum tamamlandıktan sonra PATH'in güncellenmesi için mevcut terminalinizi kapatıp yeni bir CMD veya PowerShell penceresi açın. Yönetici yetkisi gerekmez.
 
 ```bash
 batteryhealth
 ```
 
----
+Argümansız çalıştırma pil raporunu bir kez gösterir ve programdan çıkar. Dil sistemden algılanır: Türkçe sistemlerde Türkçe, diğerlerinde İngilizce kullanılır.
 
-## 🌐 Dil Desteği
+```bash
+batteryhealth -i
+batteryhealth --lang tr
+batteryhealth --json
+batteryhealth --help
+```
 
-Uygulama varsayılan olarak sistem dilinizi algılar. Dilerseniz parametre vererek dili manuel olarak da değiştirebilirsiniz:
-Uygulama açıldıktan sonra menü üzerinden etkileşimli olarak `/lang tr` veya `/lang en` komutlarıyla dil seçiminizi yapabilirsiniz.
+`-i` veya `--interactive` etkileşimli menüyü açar. Menüde `/start`, `/lang tr`, `/lang en`, `/help`, `/clear` ve `/exit` komutları kullanılabilir. `--lang tr|en` dili seçer; diğer seçeneklerle birlikte verilebilir. `-h` veya `--help` kullanım metnini gösterir.
+
+`--json` çıktısı örneği:
+
+```json
+{
+  "status": "Ok",
+  "designCapacityMWh": 60000,
+  "fullChargeCapacityMWh": 53240,
+  "remainingCapacityMWh": 30830,
+  "healthPercent": 88.7,
+  "level": "Good",
+  "cycleCount": 576,
+  "state": "Discharging",
+  "errorMessage": null
+}
+```
+
+| Çıkış kodu | Anlamı |
+| --- | --- |
+| 0 | Başarılı |
+| 1 | Pil bulunamadı |
+| 2 | Pil verisi okunamadı |
+| 3 | Geçersiz argüman |

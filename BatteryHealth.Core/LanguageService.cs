@@ -1,5 +1,5 @@
 ﻿
-namespace BatteryHealth
+namespace BatteryHealth.Core
 {
     public class LanguageService
     {
@@ -16,10 +16,12 @@ namespace BatteryHealth
                     "ExitHint" => "Çıkış yapmak için /exit yazabilirsiniz.",
                     "Prompt" => "> ",
                     "ReadingData" => "\nWindows pil verileri okunuyor...",
-                    "ErrorNoBattery" => "Hata: Cihazda pil bulunamadı veya veriler okunamadı!\n",
+                    "ErrorNoBattery" => "Bu cihazda pil bulunamadı.\n",
+                    "ErrorRead" => "Hata: Pil verileri okunamadı: ",
                     "DesignCapacity" => "Fabrika Tasarım Kapasitesi ",
                     "FullCapacity" => "Mevcut Tam Şarj Kapasitesi ",
                     "BatteryHealth" => "PİL SAĞLIĞI                : %",
+                    "CycleCount" => "Şarj Döngüsü               : ",
                     "Exiting" => "Programdan çıkılıyor. İyi günler!",
                     "InvalidCmd" => "Geçersiz bir komut girdiniz. Komutları görmek için /help yazabilirsiniz.",
                     "HelpTitle" => "Kullanılabilir komutlar:",
@@ -41,10 +43,12 @@ namespace BatteryHealth
                     "ExitHint" => "Type /exit to leave the program.",
                     "Prompt" => "> ",
                     "ReadingData" => "\nReading Windows battery data...",
-                    "ErrorNoBattery" => "Error: Battery not found or data could not be read!\n",
+                    "ErrorNoBattery" => "No battery found on this device.\n",
+                    "ErrorRead" => "Error: Could not read battery data: ",
                     "DesignCapacity" => "Factory Design Capacity    ",
                     "FullCapacity" => "Current Full Charge Cap.   ",
                     "BatteryHealth" => "BATTERY HEALTH             : %",
+                    "CycleCount" => "Charge Cycles              : ",
                     "Exiting" => "Exiting application. Have a nice day!",
                     "InvalidCmd" => "Invalid command. Type /help to see available commands.",
                     "HelpTitle" => "Available commands:",
@@ -61,3 +65,4 @@ namespace BatteryHealth
         }
     }
 }
+

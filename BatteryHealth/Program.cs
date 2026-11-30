@@ -1,10 +1,9 @@
-﻿using BatteryHealth;
+﻿using BatteryHealth.Core;
 
 internal class Program
 {
     private static void Main(string[] args)
     {
-        BatteryService batteryService = new BatteryService();
         LanguageService lang = new LanguageService(); // Dil servisimizi oluşturuyoruz
 
         Console.WriteLine(lang.GetText("Welcome"));
@@ -26,9 +25,10 @@ internal class Program
                 case "/start":
                     Console.WriteLine(lang.GetText("ReadingData"));
 
-                    BatteryInfo battery = batteryService.GetBatteryData();
+                    IBatteryReader reader = new WindowsBatteryReader();
+                    var r = reader.Read();
 
-                    if (!battery.IsBatteryFound)
+                    if (r.Status == ReadStatus.NoBattery)
                     {
                         Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine(lang.GetText("ErrorNoBattery"));
@@ -36,28 +36,33 @@ internal class Program
                         break;
                     }
 
-                    Console.WriteLine("===========================================");
-                    Console.WriteLine($"{lang.GetText("DesignCapacity")}: {battery.DesignCapacity} mWh");
-                    Console.WriteLine($"{lang.GetText("FullCapacity")}: {battery.FullChargedCapacity} mWh");
-
-                    double saglik = Math.Round(battery.HealthPercentage, 1);
-                    Console.Write(lang.GetText("BatteryHealth"));
-
-                    if (saglik >= 80)
-                    {
-                        Console.ForegroundColor = ConsoleColor.Green;
-                    }
-                    else if (saglik >= 60)
-                    {
-                        Console.ForegroundColor = ConsoleColor.Yellow;
-                    }
-                    else
+                    if (r.Status == ReadStatus.Error)
                     {
                         Console.ForegroundColor = ConsoleColor.Red;
+                        Console.WriteLine(lang.GetText("ErrorRead") + r.ErrorMessage);
+                        Console.ResetColor();
+                        break;
                     }
+
+                    Console.WriteLine("===========================================");
+                    Console.WriteLine($"{lang.GetText("DesignCapacity")}: {r.DesignCapacity} mWh");
+                    Console.WriteLine($"{lang.GetText("FullCapacity")}: {r.FullChargeCapacity} mWh");
+
+                    double saglik = Math.Round(r.HealthPercent, 1);
+                    Console.Write(lang.GetText("BatteryHealth"));
+
+                    Console.ForegroundColor = r.Level switch
+                    {
+                        HealthLevel.Good => ConsoleColor.Green,
+                        HealthLevel.Fair => ConsoleColor.Yellow,
+                        _ => ConsoleColor.Red
+                    };
 
                     Console.WriteLine(saglik);
                     Console.ResetColor();
+
+                    if (r.CycleCount is int cycleCount)
+                        Console.WriteLine($"{lang.GetText("CycleCount")}{cycleCount}");
 
                     Console.WriteLine("===========================================\n");
                     break;

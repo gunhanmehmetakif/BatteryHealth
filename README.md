@@ -1,6 +1,10 @@
 # 🔋 BatteryHealth
 
-Windows dizüstü bilgisayarınızın pil sağlığını (tasarlanan kapasite vs. mevcut tam şarj kapasitesi) iPhone tarzı yüzde (%) oranıyla hesaplayan, renkli ve çoklu dil destekli bir komut satırı (CLI) aracıdır.
+Windows dizüstü bilgisayarınızın pil sağlığını (tasarlanan kapasite vs. mevcut tam şarj kapasitesi) iPhone tarzı yüzde (%) oranıyla hesaplayan, renkli ve çoklu dil destekli bir komut satırı (CLI) aracıdır. `Ctrl+Alt+B` ile ekranın sağ üstünde birkaç saniye görünen bir pil sağlığı kartı da içerir.
+
+<p align="center">
+  <img src="assets/overlay-card.png" alt="Ekranın sağ üstünde görünen pil sağlığı kartı: %89,8 sağlık, tasarım 60.000 mWh, tam şarj 53.890 mWh" width="440">
+</p>
 
 ---
 

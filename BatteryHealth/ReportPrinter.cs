@@ -1,4 +1,4 @@
-using BatteryHealth.Core;
+﻿using BatteryHealth.Core;
 
 public sealed class ReportPrinter(LanguageService language)
 {
@@ -17,8 +17,9 @@ public sealed class ReportPrinter(LanguageService language)
         }
 
         Console.WriteLine("===========================================");
-        Console.WriteLine($"{language.GetText("DesignCapacity")}: {report.DesignCapacity.ToString("N0", language.Culture)} mWh");
-        Console.WriteLine($"{language.GetText("FullCapacity")}: {report.FullChargeCapacity.ToString("N0", language.Culture)} mWh");
+        string unit = report.CapacityIsRelative ? string.Empty : " mWh";
+        Console.WriteLine($"{language.GetText("DesignCapacity")}: {report.DesignCapacity.ToString("N0", language.Culture)}{unit}");
+        Console.WriteLine($"{language.GetText("FullCapacity")}: {report.FullChargeCapacity.ToString("N0", language.Culture)}{unit}");
         Console.Write(language.GetText("BatteryHealth"));
         Console.ForegroundColor = report.Level switch
         {

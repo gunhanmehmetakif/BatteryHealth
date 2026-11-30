@@ -16,6 +16,15 @@ public class ReportJsonTests
         Assert.Equal(88.7, root.GetProperty("healthPercent").GetDouble());
         Assert.Equal("Good", root.GetProperty("level").GetString());
         Assert.Equal(576, root.GetProperty("cycleCount").GetInt32());
+        Assert.False(root.GetProperty("capacityIsRelative").GetBoolean());
+    }
+
+    [Fact]
+    public void RelativeReport_HasRelativeFlag()
+    {
+        var report = new BatteryReport(ReadStatus.Ok, 100, 80, 50, null, ChargeState.Idle, CapacityIsRelative: true);
+        using JsonDocument json = JsonDocument.Parse(ReportJson.Serialize(report));
+        Assert.True(json.RootElement.GetProperty("capacityIsRelative").GetBoolean());
     }
 
     [Fact]

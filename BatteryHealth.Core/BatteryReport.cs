@@ -7,7 +7,8 @@ public sealed record BatteryReport(
     double? RemainingCapacity,
     int? CycleCount,
     ChargeState State,
-    string? ErrorMessage = null)
+    string? ErrorMessage = null,
+    bool CapacityIsRelative = false)
 {
     public double HealthPercent => HealthCalculator.Calculate(DesignCapacity, FullChargeCapacity);
     public HealthLevel Level => HealthCalculator.GetLevel(HealthPercent);

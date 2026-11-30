@@ -133,8 +133,9 @@ public partial class OverlayWindow : Window
         });
         MainValue.Text = _language.FormatPercent(report.HealthPercent, 1);
         MainValue.FontSize = 24;
-        DesignValue.Text = _language.FormatNumber(report.DesignCapacity) + " mWh";
-        FullValue.Text = _language.FormatNumber(report.FullChargeCapacity) + " mWh";
+        string unit = report.CapacityIsRelative ? string.Empty : " mWh";
+        DesignValue.Text = _language.FormatNumber(report.DesignCapacity) + unit;
+        FullValue.Text = _language.FormatNumber(report.FullChargeCapacity) + unit;
         DetailRows.Visibility = Visibility.Visible;
     }
 
